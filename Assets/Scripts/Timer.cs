@@ -43,6 +43,13 @@ public class Timer : MonoBehaviour
 
     private void TimerEnded()
     {
-        manager.WinCondition();
+        Debug.Log("Time's up!");
+
+        // Find the GameManager and tell it to show the final result
+        GameManager gm = FindObjectOfType<GameManager>();
+        if (gm != null)
+        {
+            gm.ShowFinalResult();
+        }
     }
 }
